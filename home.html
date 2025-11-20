@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TokoPaBotak</title>
+    <style>
+        /* ---------- RESET ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f4f6f9;
+            color: #333;
+        }
+
+        /* ---------- HEADER ---------- */
+        header {
+            background-color: #222831;
+            color: #fff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 40px;
+            box-shadow: 0 3px 6px rgba(0, 0, 0, 0.2);
+        }
+
+        header h1 {
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            align-items: center;
+        }
+
+        nav ul li {
+            margin-left: 20px;
+        }
+
+        nav ul li a {
+            text-decoration: none;
+            color: #fff;
+            background-color: #393E46;
+            padding: 8px 15px;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        nav ul li a:hover,
+        nav ul li a.active {
+            background-color: #00ADB5;
+        }
+
+        /* ---------- PRODUCT SECTION ---------- */
+        section.products {
+            text-align: center;
+            padding: 50px 20px;
+        }
+
+        .products h2 {
+            font-size: 28px;
+            margin-bottom: 30px;
+        }
+
+        .product-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 25px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .product-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .product-card h3 {
+            margin: 15px 0 5px;
+            font-size: 18px;
+        }
+
+        .product-card p {
+            font-weight: bold;
+            color: #00ADB5;
+            margin-bottom: 10px;
+        }
+
+        .add-to-cart {
+            background-color: #00ADB5;
+            color: #fff;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .add-to-cart:hover {
+            background-color: #007a82;
+        }
+
+        /* ---------- FOOTER ---------- */
+        footer {
+            background-color: #222831;
+            color: #fff;
+            text-align: center;
+            padding: 15px 10px;
+            margin-top: 50px;
+            font-size: 14px;
+        }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            nav ul {
+                margin-top: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>TokoPaBotak</h1>
+        <nav>
+            <ul>
+                <li><a href="home.html" class="active">Home</a></li>
+                <li><a href="cart.html">Cart (<span id="cart-count">0</span>)</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="products">
+        <h2>Our Products</h2>
+
+        <div class="product-list">
+            <div class="product-card" id="product-1">
+                <img src="Dudeman.jpg" alt="Totebag">
+                <h3>Totebag</h3>
+                <p>Rp 350,000</p>
+                <button class="add-to-cart" data-name="Totebag" data-price="350000">Add to Cart</button>
+            </div>
+
+            <div class="product-card" id="product-2">
+                <img src="Jamal.jpg" alt="Ipong 11">
+                <h3>Jamal Daquavious Jr</h3>
+                <p>Rp 500,000</p>
+                <button class="add-to-cart" data-name="Ipong 11" data-price="350000">Add to Cart</button>
+            </div>
+
+            <div class="product-card" id="product-3">
+                <img src="Knet.png" alt="Keane">
+                <h3>Keane</h3>
+                <p>Rp 10,000</p>
+                <button class="add-to-cart" data-name="Keane" data-price="10000">Add to Cart</button>
+            </div>
+
+            <div class="product-card" id="product-4">
+                <img src="James.jpg" alt="James">
+                <h3>James</h3>
+                <p>Rp 20,000</p>
+                <button class="add-to-cart" data-name="James" data-price="20000">Add to Cart</button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© PT TokoPaBotak Cuan Selalu | All Rights Reserved</p>
+    </footer>
+
+        <script>
+        // ---------- CART LOGIC ----------
+        let cartCount = 0;
+        const cartDisplay = document.getElementById("cart-count");
+        const buttons = document.querySelectorAll(".add-to-cart");
+
+        buttons.forEach(button => {
+            button.addEventListener("click", () => {
+                const name = button.getAttribute("data-name");
+                const price = button.getAttribute("data-price");
+
+                cartCount++;
+                cartDisplay.textContent = cartCount;
+
+                // Save to localStorage
+                const cartItems = JSON.parse(localStorage.getItem("cart")) || [];
+                cartItems.push({ name, price });
+                localStorage.setItem("cart", JSON.stringify(cartItems));
+
+                // Small animation / feedback
+                button.textContent = "Added!";
+                button.style.backgroundColor = "#4CAF50";
+                setTimeout(() => {
+                    button.textContent = "Add to Cart";
+                    button.style.backgroundColor = "#00ADB5";
+                }, 1000);
+            });
+        });
+    </script>
+</body>
+</html>
